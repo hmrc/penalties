@@ -141,7 +141,19 @@ class PenaltyDetailsConverterSpec extends SpecBase {
                       ttpAgreementDate = Some(LocalDate.of(2022, 12, 31))
                     )
                   )),
-                  supplement = false
+                  supplement = false,
+                  accrualsPaused = None,
+                  chargeClassificationValue = None,
+                  parentFormalStandover = None,
+                  parentInformalStandover = None,
+                  penaltyInformalStandover = None,
+                  informalStandoverDates = None,
+                  ttpForParent = None,
+                  ttpStartDateForParent = None,
+                  ttpEndDateForParent = None,
+                  ttpForPenalty = None,
+                  ttpStartDateForPenalty = None,
+                  ttpEndDateForPenalty = None
                 )
               )),
             manualLPPIndicator = false

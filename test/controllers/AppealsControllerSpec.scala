@@ -555,7 +555,19 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 penaltyAmountAccruing = BigDecimal(100),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentFormalStandover = None,
+                parentInformalStandover = None,
+                penaltyInformalStandover = None,
+                informalStandoverDates = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               ),
               LPPDetails(
                 penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -585,7 +597,19 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 penaltyAmountAccruing = BigDecimal(0),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentFormalStandover = None,
+                parentInformalStandover = None,
+                penaltyInformalStandover = None,
+                informalStandoverDates = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               )
             )
           )
@@ -629,7 +653,19 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 penaltyAmountAccruing = BigDecimal(100),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentFormalStandover = None,
+                parentInformalStandover = None,
+                penaltyInformalStandover = None,
+                informalStandoverDates = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               ),
               LPPDetails(
                 penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -659,7 +695,19 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 penaltyAmountAccruing = BigDecimal(0),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentFormalStandover = None,
+                parentInformalStandover = None,
+                penaltyInformalStandover = None,
+                informalStandoverDates = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               )
             )
           )
@@ -1683,7 +1731,19 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
       penaltyAmountAccruing = BigDecimal(0),
       principalChargeMainTransaction = VATReturnCharge,
       vatOutstandingAmount = Some(BigDecimal(123.45)),
-      supplement = false
+      supplement = false,
+      accrualsPaused = None,
+      chargeClassificationValue = None,
+      parentFormalStandover = None,
+      parentInformalStandover = None,
+      penaltyInformalStandover = None,
+      informalStandoverDates = None,
+      ttpForParent = None,
+      ttpStartDateForParent = None,
+      ttpEndDateForParent = None,
+      ttpForPenalty = None,
+      ttpStartDateForPenalty = None,
+      ttpEndDateForPenalty = None,
     )
 
     val sampleLPP2 = LPPDetails(
@@ -1714,7 +1774,19 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
       penaltyAmountAccruing = BigDecimal(0),
       principalChargeMainTransaction = VATReturnCharge,
       vatOutstandingAmount = Some(BigDecimal(123.45)),
-      supplement = false
+      supplement = false,
+      accrualsPaused = None,
+      chargeClassificationValue = None,
+      parentFormalStandover = None,
+      parentInformalStandover = None,
+      penaltyInformalStandover = None,
+      informalStandoverDates = None,
+      ttpForParent = None,
+      ttpStartDateForParent = None,
+      ttpEndDateForParent = None,
+      ttpForPenalty = None,
+      ttpStartDateForPenalty = None,
+      ttpEndDateForPenalty = None,
     )
 
     val getPenaltyDetailsOnePenalty: GetPenaltyDetails = GetPenaltyDetails(

@@ -34,7 +34,7 @@ import scala.concurrent.{ExecutionContext, Future}
 class PenaltiesFrontendService @Inject() (getFinancialDetailsService: FinancialDetailsService,
                                           appConfig: AppConfig) {
 
-  def handleAndCombineGetFinancialDetailsData(penaltyDetails: GetPenaltyDetails, enrolmentKey: AgnosticEnrolmentKey, _arn: Option[String])(implicit
+  def handleAndCombineGetFinancialDetailsData(penaltyDetails: GetPenaltyDetails, enrolmentKey: AgnosticEnrolmentKey)(implicit
       ec: ExecutionContext,
       hc: HeaderCarrier): Future[Either[PenaltiesFrontendError, FinancialDetailsCombinationResult]] = {
     getFinancialDetailsService.getFinancialDetails(enrolmentKey, None).flatMap { financialDetailsResponseWithClearedItems =>
@@ -130,23 +130,35 @@ class PenaltiesFrontendService @Inject() (getFinancialDetailsService: FinancialD
       principalChargeBillingFrom = penaltyChargeCreationDate,
       principalChargeBillingTo = penaltyChargeCreationDate,
       principalChargeDueDate = penaltyChargeCreationDate,
-      None,
-      None,
-      None,
-      None,
-      None,
-      None,
-      None,
-      None,
-      None,
-      None,
-      None,
-      None,
-      None,
-      LPPDetailsMetadata(
+      metadata = LPPDetailsMetadata(
         mainTransaction = Some(ManualLPP)
       ),
-      supplement = false // Manual LPPs can only ever be 'supplement = false'
+      supplement = false, // Manual LPPs can only ever be 'supplement = false'
+      accrualsPaused = None,
+      chargeClassificationValue = None,
+      parentFormalStandover = None,
+      parentInformalStandover = None,
+      penaltyInformalStandover = None,
+      informalStandoverDates = None,
+      ttpForParent = None,
+      ttpStartDateForParent = None,
+      ttpEndDateForParent = None,
+      ttpForPenalty = None,
+      ttpStartDateForPenalty = None,
+      ttpEndDateForPenalty = None,
+      LPP1LRDays = None,
+      LPP1HRDays = None,
+      LPP2Days = None,
+      LPP1HRCalculationAmount = None,
+      LPP1LRCalculationAmount = None,
+      LPP2Percentage = None,
+      LPP1LRPercentage = None,
+      LPP1HRPercentage = None,
+      communicationsDate = None,
+      penaltyChargeDueDate = None,
+      appealInformation =  None,
+      principalChargeLatestClearing =  None,
+      vatOutstandingAmount =  None
     )
 
   private def enrichLatePaymentPenalties(penaltyDetails: GetPenaltyDetails, financialDetails: FinancialDetails): Seq[LPPDetails] = {

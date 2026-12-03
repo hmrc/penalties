@@ -122,7 +122,7 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(GetPenaltyDetailsSuccessResponse(getPenaltyDetails))))
       when(
-        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any(), ArgumentMatchers.any())(
+        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any())(
           ArgumentMatchers.any(),
           ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(FinancialDetailsUnexpectedStatus(Status.INTERNAL_SERVER_ERROR, clearedItemsCallSucceeded = false))))
@@ -142,7 +142,7 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(GetPenaltyDetailsSuccessResponse(getPenaltyDetails))))
       when(
-        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any(), ArgumentMatchers.any())(
+        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any())(
           ArgumentMatchers.any(),
           ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(MissingManualLPPField("documentTotalAmount"))))
@@ -232,7 +232,7 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(GetPenaltyDetailsSuccessResponse(getPenaltyDetails))))
       when(
-        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any(), ArgumentMatchers.any())(
+        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any())(
           ArgumentMatchers.any(),
           ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(CombinedPenaltyDetails(penaltyDetailsAfterCombining))))
@@ -301,7 +301,19 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
                   principalChargeDocNumber = Some("DOC1"),
                   principalChargeSubTransaction = Some("SUB1")
                 ),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentFormalStandover = None,
+                parentInformalStandover = None,
+                penaltyInformalStandover = None,
+                informalStandoverDates = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               )
             )
           ),
@@ -316,7 +328,7 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(GetPenaltyDetailsSuccessResponse(mockConvertedPenaltyDetails))))
       when(
-        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any(), ArgumentMatchers.any())(
+        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any())(
           ArgumentMatchers.any(),
           ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(CombinedPenaltyDetails(mockConvertedPenaltyDetails))))
@@ -326,7 +338,6 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
 
       verify(mockGetPenaltyDetailsService, times(1)).getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any())
       verify(mockPenaltiesFrontendService, times(1)).handleAndCombineGetFinancialDetailsData(
-        ArgumentMatchers.any(),
         ArgumentMatchers.any(),
         ArgumentMatchers.any())(ArgumentMatchers.any(), ArgumentMatchers.any())
 
@@ -339,7 +350,7 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(GetPenaltyDetailsSuccessResponse(mockConvertedPenaltyDetails))))
       when(
-        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any(), ArgumentMatchers.any())(
+        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any())(
           ArgumentMatchers.any(),
           ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(CombinedPenaltyDetails(mockConvertedPenaltyDetails))))
@@ -349,7 +360,6 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
 
       verify(mockGetPenaltyDetailsService, times(1)).getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any())
       verify(mockPenaltiesFrontendService, times(1)).handleAndCombineGetFinancialDetailsData(
-        ArgumentMatchers.any(),
         ArgumentMatchers.any(),
         ArgumentMatchers.any())(ArgumentMatchers.any(), ArgumentMatchers.any())
     }

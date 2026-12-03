@@ -210,7 +210,19 @@ class LatePaymentPenaltySpec extends SpecBase {
           penaltyAmountAccruing = BigDecimal(144.21),
           principalChargeMainTransaction = VATReturnCharge,
           vatOutstandingAmount = None,
-          supplement = false
+          supplement = false,
+          accrualsPaused = None,
+          chargeClassificationValue = None,
+          parentFormalStandover = None,
+          parentInformalStandover = None,
+          penaltyInformalStandover = None,
+          informalStandoverDates = None,
+          ttpForParent = None,
+          ttpStartDateForParent = None,
+          ttpEndDateForParent = None,
+          ttpForPenalty = None,
+          ttpStartDateForPenalty = None,
+          ttpEndDateForPenalty = None,
         ),
         LPPDetails(
           penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -248,7 +260,19 @@ class LatePaymentPenaltySpec extends SpecBase {
           penaltyAmountAccruing = BigDecimal(144.21),
           principalChargeMainTransaction = VATReturnCharge,
           vatOutstandingAmount = None,
-          supplement = false
+          supplement = false,
+          accrualsPaused = None,
+          chargeClassificationValue = None,
+          parentFormalStandover = None,
+          parentInformalStandover = None,
+          penaltyInformalStandover = None,
+          informalStandoverDates = None,
+          ttpForParent = None,
+          ttpStartDateForParent = None,
+          ttpEndDateForParent = None,
+          ttpForPenalty = None,
+          ttpStartDateForPenalty = None,
+          ttpEndDateForPenalty = None,
         )
       )
     )
