@@ -26,6 +26,7 @@ import models.getPenaltyDetails.latePayment.PrincipalChargeMainTr.{ManualLPP, VA
 import models.getPenaltyDetails.latePayment._
 import models.getPenaltyDetails.{GetPenaltyDetails, Totalisations}
 import models.hipPenaltyDetails.appealInfo.AppealStatusEnum
+import models.hipPenaltyDetails.latePayment.InformalStandoverDates
 import models.{AgnosticEnrolmentKey, Id, IdType, Regime}
 import org.mockito.ArgumentMatchers
 import org.mockito.Mockito.{mock, reset, when}
@@ -58,20 +59,32 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
     principalChargeBillingFrom = LocalDate.of(2023, 4, 1),
     principalChargeBillingTo = LocalDate.of(2023, 4, 1),
     principalChargeDueDate = LocalDate.of(2023, 4, 1),
-    None,
-    None,
-    None,
-    None,
-    None,
-    None,
-    None,
-    None,
-    None,
-    None,
-    None,
-    None,
-    None,
-    LPPDetailsMetadata(mainTransaction = Some(ManualLPP)),
+    accrualsPaused = None,
+    chargeClassificationValue = None,
+    parentFormalStandover = None,
+    parentInformalStandover = None,
+    penaltyInformalStandover = None,
+    informalStandoverDates = None,
+    ttpForParent = None,
+    ttpStartDateForParent = None,
+    ttpEndDateForParent = None,
+    ttpForPenalty = None,
+    ttpStartDateForPenalty = None,
+    ttpEndDateForPenalty = None,
+    LPP1LRDays = None,
+    LPP1HRDays = None,
+    LPP2Days = None,
+    LPP1HRCalculationAmount = None,
+    LPP1LRCalculationAmount = None,
+    LPP2Percentage = None,
+    LPP1LRPercentage = None,
+    LPP1HRPercentage = None,
+    communicationsDate = None,
+    penaltyChargeDueDate = None,
+    appealInformation =  None,
+    principalChargeLatestClearing =  None,
+    vatOutstandingAmount =  None,
+    metadata = LPPDetailsMetadata(mainTransaction = Some(ManualLPP)),
     supplement = false
   )
 
@@ -326,7 +339,19 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
                     penaltyAmountAccruing = BigDecimal(99.9),
                     principalChargeMainTransaction = VATReturnCharge,
                     vatOutstandingAmount = Some(BigDecimal(123.45)),
-                    supplement = false
+                    supplement = false,
+                    accrualsPaused = None,
+                    chargeClassificationValue = None,
+                    parentFormalStandover = None,
+                    parentInformalStandover = None,
+                    penaltyInformalStandover = None,
+                    informalStandoverDates = None,
+                    ttpForParent = None,
+                    ttpStartDateForParent = None,
+                    ttpEndDateForParent = None,
+                    ttpForPenalty = None,
+                    ttpStartDateForPenalty = None,
+                    ttpEndDateForPenalty = None
                   ),
                   LPPDetails(
                     penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -360,7 +385,19 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
                     penaltyAmountAccruing = BigDecimal(99.9),
                     principalChargeMainTransaction = VATReturnCharge,
                     vatOutstandingAmount = Some(BigDecimal(123.45)),
-                    supplement = false
+                    supplement = false,
+                    accrualsPaused = None,
+                    chargeClassificationValue = None,
+                    parentFormalStandover = None,
+                    parentInformalStandover = None,
+                    penaltyInformalStandover = None,
+                    informalStandoverDates = None,
+                    ttpForParent = None,
+                    ttpStartDateForParent = None,
+                    ttpEndDateForParent = None,
+                    ttpForPenalty = None,
+                    ttpStartDateForPenalty = None,
+                    ttpEndDateForPenalty = None
                   )
                 )
               )
@@ -434,7 +471,19 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
                 penaltyAmountAccruing = BigDecimal(99.9),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentFormalStandover = None,
+                parentInformalStandover = None,
+                penaltyInformalStandover = None,
+                informalStandoverDates = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None
               ),
               LPPDetails(
                 penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -471,7 +520,19 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
                 penaltyAmountAccruing = BigDecimal(99.9),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentFormalStandover = None,
+                parentInformalStandover = None,
+                penaltyInformalStandover = None,
+                informalStandoverDates = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None
               ),
               manualLPP
             )
@@ -522,7 +583,19 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
                     penaltyAmountAccruing = BigDecimal(99.9),
                     principalChargeMainTransaction = VATReturnCharge,
                     vatOutstandingAmount = Some(BigDecimal(123.45)),
-                    supplement = false
+                    supplement = false,
+                    accrualsPaused = None,
+                    chargeClassificationValue = None,
+                    parentFormalStandover = None,
+                    parentInformalStandover = None,
+                    penaltyInformalStandover = None,
+                    informalStandoverDates = None,
+                    ttpForParent = None,
+                    ttpStartDateForParent = None,
+                    ttpEndDateForParent = None,
+                    ttpForPenalty = None,
+                    ttpStartDateForPenalty = None,
+                    ttpEndDateForPenalty = None
                   ),
                   LPPDetails(
                     penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -556,7 +629,19 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
                     penaltyAmountAccruing = BigDecimal(99.9),
                     principalChargeMainTransaction = VATReturnCharge,
                     vatOutstandingAmount = Some(BigDecimal(123.45)),
-                    supplement = false
+                    supplement = false,
+                    accrualsPaused = None,
+                    chargeClassificationValue = None,
+                    parentFormalStandover = None,
+                    parentInformalStandover = None,
+                    penaltyInformalStandover = None,
+                    informalStandoverDates = None,
+                    ttpForParent = None,
+                    ttpStartDateForParent = None,
+                    ttpEndDateForParent = None,
+                    ttpForPenalty = None,
+                    ttpStartDateForPenalty = None,
+                    ttpEndDateForPenalty = None
                   )
                 )
               )
@@ -630,7 +715,19 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
                 penaltyAmountAccruing = BigDecimal(99.9),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentFormalStandover = None,
+                parentInformalStandover = None,
+                penaltyInformalStandover = None,
+                informalStandoverDates = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None
               ),
               LPPDetails(
                 penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -667,7 +764,19 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
                 penaltyAmountAccruing = BigDecimal(99.9),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentFormalStandover = None,
+                parentInformalStandover = None,
+                penaltyInformalStandover = None,
+                informalStandoverDates = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None
               ),
               manualLPP.copy(penaltyAmountPaid = Some(0), penaltyAmountOutstanding = Some(BigDecimal(100)))
             )
@@ -739,7 +848,22 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
                   penaltyAmountAccruing = BigDecimal(99.9),
                   principalChargeMainTransaction = VATReturnCharge,
                   vatOutstandingAmount = None,
-                  supplement = false
+                  supplement = false,
+                  accrualsPaused = Some(true),
+                  chargeClassificationValue = Some("0"),
+                  parentFormalStandover = Some(144.21),
+                  parentInformalStandover = Some(144.21),
+                  penaltyInformalStandover = Some(144.21),
+                  informalStandoverDates = Some(Seq(InformalStandoverDates(
+                    informalStandoverStartDate = Some(LocalDate.of(2022, 10, 30)),
+                    informalStandoverEndDate = Some(LocalDate.of(2022, 10, 30))
+                  ))),
+                  ttpForParent = Some(true),
+                  ttpStartDateForParent = Some(LocalDate.of(2022, 10, 30)),
+                  ttpEndDateForParent = Some(LocalDate.of(2022, 10, 30)),
+                  ttpForPenalty = Some(true),
+                  ttpStartDateForPenalty = Some(LocalDate.of(2022, 10, 30)),
+                  ttpEndDateForPenalty = Some(LocalDate.of(2022, 10, 30))
                 )
               )
             )
@@ -799,7 +923,22 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
               penaltyAmountAccruing = BigDecimal(99.9),
               principalChargeMainTransaction = VATReturnCharge,
               vatOutstandingAmount = None,
-              supplement = false
+              supplement = false,
+              accrualsPaused = Some(true),
+              chargeClassificationValue = Some("0"),
+              parentFormalStandover = Some(144.21),
+              parentInformalStandover = Some(144.21),
+              penaltyInformalStandover = Some(144.21),
+              informalStandoverDates = Some(Seq(InformalStandoverDates(
+                informalStandoverStartDate = Some(LocalDate.of(2022, 10, 30)),
+                informalStandoverEndDate = Some(LocalDate.of(2022, 10, 30))
+              ))),
+              ttpForParent = Some(true),
+              ttpStartDateForParent = Some(LocalDate.of(2022, 10, 30)),
+              ttpEndDateForParent = Some(LocalDate.of(2022, 10, 30)),
+              ttpForPenalty = Some(true),
+              ttpStartDateForPenalty = Some(LocalDate.of(2022, 10, 30)),
+              ttpEndDateForPenalty = Some(LocalDate.of(2022, 10, 30))
             )
           )
         )
@@ -817,28 +956,28 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
       when(mockFinancialDetailsService.getFinancialDetails(ArgumentMatchers.any(), ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(FinancialDetailsFailureResponse(INTERNAL_SERVER_ERROR))))
       val result =
-        penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey, None)(implicitly, implicitly)
+        penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey)(implicitly, implicitly)
       await(result) shouldBe Left(FinancialDetailsUnexpectedStatus(INTERNAL_SERVER_ERROR, clearedItemsCallSucceeded = false))
     }
 
     "return a typed error when the first API 1811 call response body is malformed" in new Setup {
       when(mockFinancialDetailsService.getFinancialDetails(ArgumentMatchers.any(), ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(FinancialDetailsMalformed)))
-      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey, None)(implicitly, implicitly)
+      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey)(implicitly, implicitly)
       await(result) shouldBe Left(FinancialDetailsMalformedResponse(enrolmentKey, clearedItemsCallSucceeded = false))
     }
 
     "return a typed error when the first API 1811 call returns 404" in new Setup {
       when(mockFinancialDetailsService.getFinancialDetails(ArgumentMatchers.any(), ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(FinancialDetailsFailureResponse(Status.NOT_FOUND))))
-      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey, Some(""))(implicitly, implicitly)
+      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey)(implicitly, implicitly)
       await(result) shouldBe Left(FinancialDetailsNotFound(enrolmentKey, clearedItemsCallSucceeded = false))
     }
 
     "return no penalty details when the first API 1811 call returns no data and penalty data contains LPPs" in new Setup {
       when(mockFinancialDetailsService.getFinancialDetails(ArgumentMatchers.any(), ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(FinancialDetailsNoContent)))
-      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey, Some(""))(implicitly, implicitly)
+      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey)(implicitly, implicitly)
       await(result) shouldBe Right(NoPenaltyDetailsFromFirstNoContent)
     }
 
@@ -848,7 +987,7 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
         Future.successful(Left(FinancialDetailsFailureResponse(INTERNAL_SERVER_ERROR)))
       )
       val result =
-        penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey, None)(implicitly, implicitly)
+        penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey)(implicitly, implicitly)
       await(result) shouldBe Left(FinancialDetailsUnexpectedStatus(INTERNAL_SERVER_ERROR, clearedItemsCallSucceeded = true))
     }
 
@@ -857,7 +996,7 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
         Future.successful(Right(FinancialDetailsSuccessResponse(sampleFinancialDetails))),
         Future.successful(Left(FinancialDetailsMalformed))
       )
-      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey, None)(implicitly, implicitly)
+      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey)(implicitly, implicitly)
       await(result) shouldBe Left(FinancialDetailsMalformedResponse(enrolmentKey, clearedItemsCallSucceeded = true))
     }
 
@@ -866,7 +1005,7 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
         Future.successful(Right(FinancialDetailsSuccessResponse(sampleFinancialDetails))),
         Future.successful(Left(FinancialDetailsFailureResponse(Status.NOT_FOUND)))
       )
-      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey, Some(""))(implicitly, implicitly)
+      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey)(implicitly, implicitly)
       await(result) shouldBe Left(FinancialDetailsNotFound(enrolmentKey, clearedItemsCallSucceeded = true))
     }
 
@@ -876,7 +1015,7 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
           Future.successful(Right(FinancialDetailsSuccessResponse(sampleFinancialDetails))),
           Future.successful(Left(FinancialDetailsNoContent))
         )
-      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey, Some(""))(implicitly, implicitly)
+      val result = penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(getPenaltyDetails, enrolmentKey)(implicitly, implicitly)
       await(result).map(_.isInstanceOf[PenaltyDetailsFromSecondNoContent]) shouldBe Right(true)
     }
 
@@ -885,8 +1024,9 @@ class PenaltiesFrontendServiceSpec extends SpecBase with LogCapturing with LPPDe
       when(mockFinancialDetailsService.getFinancialDetails(ArgumentMatchers.any(), ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(FinancialDetailsNoContent)))
       val result =
-        penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(penaltyDetails, enrolmentKey, Some(""))(implicitly, implicitly)
+        penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(penaltyDetails, enrolmentKey)(implicitly, implicitly)
       await(result) shouldBe Right(PenaltyDetailsFromFirstNoContent(penaltyDetails))
     }
   }
+
 }

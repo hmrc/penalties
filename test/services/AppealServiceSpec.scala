@@ -762,7 +762,19 @@ object AppealServiceSpec {
     penaltyAmountAccruing = BigDecimal(0),
     principalChargeMainTransaction = VATReturnCharge,
     vatOutstandingAmount = Some(BigDecimal(123.45)),
-    supplement = false
+    supplement = false,
+    accrualsPaused = None,
+    chargeClassificationValue = None,
+    parentFormalStandover = None,
+    parentInformalStandover = None,
+    penaltyInformalStandover = None,
+    informalStandoverDates = None,
+    ttpForParent = None,
+    ttpStartDateForParent = None,
+    ttpEndDateForParent = None,
+    ttpForPenalty = None,
+    ttpStartDateForPenalty = None,
+    ttpEndDateForPenalty = None,
   )
 
   val sampleLPP2 = LPPDetails(
@@ -793,7 +805,19 @@ object AppealServiceSpec {
     penaltyAmountAccruing = BigDecimal(0),
     principalChargeMainTransaction = VATReturnCharge,
     vatOutstandingAmount = Some(BigDecimal(123.45)),
-    supplement = false
+    supplement = false,
+    accrualsPaused = None,
+    chargeClassificationValue = None,
+    parentFormalStandover = None,
+    parentInformalStandover = None,
+    penaltyInformalStandover = None,
+    informalStandoverDates = None,
+    ttpForParent = None,
+    ttpStartDateForParent = None,
+    ttpEndDateForParent = None,
+    ttpForPenalty = None,
+    ttpStartDateForPenalty = None,
+    ttpEndDateForPenalty = None,
   )
 
   val getPenaltyDetailsOnePenalty: GetPenaltyDetails = GetPenaltyDetails(

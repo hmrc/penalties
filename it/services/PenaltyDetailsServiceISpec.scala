@@ -149,7 +149,19 @@ class PenaltyDetailsServiceISpec extends IntegrationSpecCommonBase with ETMPWire
                 penaltyAmountAccruing = BigDecimal(99.99),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = None,
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentFormalStandover = None,
+                parentInformalStandover = None,
+                penaltyInformalStandover = None,
+                informalStandoverDates = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               )
             )
           )

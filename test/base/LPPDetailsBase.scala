@@ -65,7 +65,19 @@ trait LPPDetailsBase {
     penaltyAmountAccruing = BigDecimal(144.21),
     principalChargeMainTransaction = VATReturnCharge,
     vatOutstandingAmount = Some(BigDecimal(123.45)),
-    supplement = false
+    supplement = false,
+    accrualsPaused = None,
+    chargeClassificationValue = None,
+    parentFormalStandover = None,
+    parentInformalStandover = None,
+    penaltyInformalStandover = None,
+    informalStandoverDates = None,
+    ttpForParent = None,
+    ttpStartDateForParent = None,
+    ttpEndDateForParent = None,
+    ttpForPenalty = None,
+    ttpStartDateForPenalty = None,
+    ttpEndDateForPenalty = None,
   )
 
   val lpp2: LPPDetails = LPPDetails(
@@ -110,7 +122,19 @@ trait LPPDetailsBase {
     penaltyAmountAccruing = BigDecimal(144.21),
     principalChargeMainTransaction = VATReturnCharge,
     vatOutstandingAmount = Some(BigDecimal(123.45)),
-    supplement = false
+    supplement = false,
+    accrualsPaused = None,
+    chargeClassificationValue = None,
+    parentFormalStandover = None,
+    parentInformalStandover = None,
+    penaltyInformalStandover = None,
+    informalStandoverDates = None,
+    ttpForParent = None,
+    ttpStartDateForParent = None,
+    ttpEndDateForParent = None,
+    ttpForPenalty = None,
+    ttpStartDateForPenalty = None,
+    ttpEndDateForPenalty = None,
   )
 
   val lpp1PrincipalChargeDueYesterday: LPPDetails = lpp1PrincipalChargeDueToday.copy(principalChargeDueDate = LocalDate.now().minusDays(1))

@@ -17,6 +17,7 @@
 package models.getPenaltyDetails.latePayment
 
 import models.getPenaltyDetails.appealInfo.AppealInformationType
+import models.hipPenaltyDetails.latePayment.InformalStandoverDates
 import play.api.libs.json._
 import utils.JsonUtils
 
@@ -49,7 +50,19 @@ case class LPPDetails(penaltyCategory: LPPPenaltyCategoryEnum.Value,
                       principalChargeLatestClearing: Option[LocalDate],
                       vatOutstandingAmount: Option[BigDecimal],
                       metadata: LPPDetailsMetadata,
-                      supplement: Boolean) {
+                      supplement: Boolean,
+                      accrualsPaused: Option[Boolean], // accrualsPaused -> ttpEndDateForPenalty are ITSA only, not VATC
+                      chargeClassificationValue: Option[String],
+                      parentFormalStandover: Option[BigDecimal],
+                      parentInformalStandover: Option[BigDecimal],
+                      penaltyInformalStandover: Option[BigDecimal],
+                      informalStandoverDates: Option[Seq[InformalStandoverDates]],
+                      ttpForParent: Option[Boolean],
+                      ttpStartDateForParent: Option[LocalDate],
+                      ttpEndDateForParent: Option[LocalDate],
+                      ttpForPenalty: Option[Boolean],
+                      ttpStartDateForPenalty: Option[LocalDate],
+                      ttpEndDateForPenalty: Option[LocalDate]) {
 
   def hasNoAppealsOrOnlyFirstStageRejectedAppeals: Boolean = appealInformation.getOrElse(Seq.empty).forall(_.isFirstAppealAndRejected)
   def hasNoAppeals: Boolean = appealInformation.forall(_.isEmpty)
@@ -88,6 +101,18 @@ object LPPDetails extends JsonUtils {
         vatOutstandingAmount           <- (json \ "vatOutstandingAmount").validateOpt[BigDecimal]
         metadata                       <- Json.fromJson(json)(LPPDetailsMetadata.format)
         supplement                     <- (json \ "supplement").validate[Boolean]
+        accrualsPaused                 <- (json \ "accrualsPaused").validateOpt[Boolean]
+        chargeClassificationValue      <- (json \ "chargeClassificationValue").validateOpt[String]
+        parentFormalStandover          <- (json \ "parentFormalStandover").validateOpt[BigDecimal]
+        parentInformalStandover        <- (json \ "parentInformalStandover").validateOpt[BigDecimal]
+        penaltyInformalStandover        <- (json \ "penaltyInformalStandover").validateOpt[BigDecimal]
+        informalStandoverDates         <- (json \ "informalStandoverDates").validateOpt[Seq[InformalStandoverDates]]
+        ttpForParent                   <- (json \ "ttpForParent").validateOpt[Boolean]
+        ttpStartDateForParent          <- (json \ "ttpStartDateForParent").validateOpt[LocalDate]
+        ttpEndDateForParent            <- (json \ "ttpEndDateForParent").validateOpt[LocalDate]
+        ttpForPenalty                  <- (json \ "ttpForPenalty").validateOpt[Boolean]
+        ttpStartDateForPenalty         <- (json \ "ttpStartDateForPenalty").validateOpt[LocalDate]
+        ttpEndDateForPenalty           <- (json \ "ttpEndDateForPenalty").validateOpt[LocalDate]
       } yield LPPDetails(
         penaltyCategory = penaltyCategory,
         penaltyChargeReference = penaltyChargeReference,
@@ -116,7 +141,19 @@ object LPPDetails extends JsonUtils {
         principalChargeLatestClearing = principalChargeLatestClearing,
         vatOutstandingAmount = vatOutstandingAmount,
         metadata = metadata,
-        supplement = supplement
+        supplement = supplement,
+        accrualsPaused = accrualsPaused,
+        chargeClassificationValue = chargeClassificationValue,
+        parentFormalStandover = parentFormalStandover,
+        parentInformalStandover = parentInformalStandover,
+        penaltyInformalStandover = penaltyInformalStandover,
+        informalStandoverDates = informalStandoverDates,
+        ttpForParent = ttpForParent,
+        ttpStartDateForParent = ttpStartDateForParent,
+        ttpEndDateForParent = ttpEndDateForParent,
+        ttpForPenalty = ttpForPenalty,
+        ttpStartDateForPenalty = ttpStartDateForPenalty,
+        ttpEndDateForPenalty = ttpEndDateForPenalty
       )
 
     override def writes(o: LPPDetails): JsValue =
@@ -147,7 +184,19 @@ object LPPDetails extends JsonUtils {
         "penaltyAmountAccruing"          -> o.penaltyAmountAccruing,
         "principalChargeMainTransaction" -> o.principalChargeMainTransaction,
         "vatOutstandingAmount"           -> o.vatOutstandingAmount,
-        "supplement"                     -> o.supplement
+        "supplement"                     -> o.supplement,
+        "accrualsPaused"                 -> o.accrualsPaused,
+        "chargeClassificationValue"      -> o.chargeClassificationValue,
+        "parentFormalStandover"          -> o.parentFormalStandover,
+        "parentInformalStandover"        -> o.parentInformalStandover,
+        "penaltyInformalStandover"       -> o.penaltyInformalStandover,
+        "informalStandoverDates"         -> o.informalStandoverDates,
+        "ttpForParent"                   -> o.ttpForParent,
+        "ttpStartDateForParent"          -> o.ttpStartDateForParent,
+        "ttpEndDateForParent"            -> o.ttpEndDateForParent,
+        "ttpForPenalty"                  -> o.ttpForPenalty,
+        "ttpStartDateForPenalty"         -> o.ttpStartDateForPenalty,
+        "ttpEndDateForPenalty"           -> o.ttpEndDateForPenalty,
       ).deepMerge(Json.toJsObject(o.metadata)(LPPDetailsMetadata.format))
   }
 }
