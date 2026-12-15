@@ -18,7 +18,7 @@ package controllers
 
 import base.{LogCapturing, SpecBase}
 import config.AppConfig
-import config.featureSwitches.{CallAPI1812HIP, FeatureSwitching}
+import config.featureSwitches.FeatureSwitching
 import connectors.FileNotificationOrchestratorConnector
 import connectors.parsers.getPenaltyDetails.PenaltyDetailsParser.{
   GetPenaltyDetailsFailureResponse,
@@ -116,8 +116,6 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
       mockAuthAction
     )
 
-    disableFeatureSwitch(CallAPI1812HIP)
-
     implicit val hc: HeaderCarrier = HeaderCarrier()
   }
 
@@ -131,6 +129,7 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
             inactivePenaltyPoints = 0,
             regimeThreshold = 5,
             penaltyChargeAmount = 200,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq(
@@ -212,6 +211,7 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
             inactivePenaltyPoints = 0,
             regimeThreshold = 5,
             penaltyChargeAmount = 200,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq(
@@ -293,6 +293,7 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
             inactivePenaltyPoints = 0,
             regimeThreshold = 5,
             penaltyChargeAmount = 100,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq(
@@ -343,6 +344,7 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
             inactivePenaltyPoints = 0,
             regimeThreshold = 5,
             penaltyChargeAmount = 100,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq(
@@ -558,10 +560,8 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 supplement = false,
                 accrualsPaused = None,
                 chargeClassificationValue = None,
-                parentFormalStandover = None,
                 parentInformalStandover = None,
-                penaltyInformalStandover = None,
-                informalStandoverDates = None,
+                lppInformalStandover = None,
                 ttpForParent = None,
                 ttpStartDateForParent = None,
                 ttpEndDateForParent = None,
@@ -600,10 +600,8 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 supplement = false,
                 accrualsPaused = None,
                 chargeClassificationValue = None,
-                parentFormalStandover = None,
                 parentInformalStandover = None,
-                penaltyInformalStandover = None,
-                informalStandoverDates = None,
+                lppInformalStandover = None,
                 ttpForParent = None,
                 ttpStartDateForParent = None,
                 ttpEndDateForParent = None,
@@ -656,10 +654,8 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 supplement = false,
                 accrualsPaused = None,
                 chargeClassificationValue = None,
-                parentFormalStandover = None,
                 parentInformalStandover = None,
-                penaltyInformalStandover = None,
-                informalStandoverDates = None,
+                lppInformalStandover = None,
                 ttpForParent = None,
                 ttpStartDateForParent = None,
                 ttpEndDateForParent = None,
@@ -698,10 +694,8 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 supplement = false,
                 accrualsPaused = None,
                 chargeClassificationValue = None,
-                parentFormalStandover = None,
                 parentInformalStandover = None,
-                penaltyInformalStandover = None,
-                informalStandoverDates = None,
+                lppInformalStandover = None,
                 ttpForParent = None,
                 ttpStartDateForParent = None,
                 ttpEndDateForParent = None,
@@ -1734,10 +1728,8 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
       supplement = false,
       accrualsPaused = None,
       chargeClassificationValue = None,
-      parentFormalStandover = None,
       parentInformalStandover = None,
-      penaltyInformalStandover = None,
-      informalStandoverDates = None,
+      lppInformalStandover = None,
       ttpForParent = None,
       ttpStartDateForParent = None,
       ttpEndDateForParent = None,
@@ -1777,10 +1769,8 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
       supplement = false,
       accrualsPaused = None,
       chargeClassificationValue = None,
-      parentFormalStandover = None,
       parentInformalStandover = None,
-      penaltyInformalStandover = None,
-      informalStandoverDates = None,
+      lppInformalStandover = None,
       ttpForParent = None,
       ttpStartDateForParent = None,
       ttpEndDateForParent = None,

@@ -14,15 +14,6 @@
  * limitations under the License.
  */
 
-package models.hipPenaltyDetails.latePayment
+package utils
 
-import play.api.libs.json.{Format, Json}
-
-import java.time.LocalDate
-
-case class InformalStandoverDates(informalStandoverStartDate: Option[LocalDate],
-                                  informalStandoverEndDate: Option[LocalDate])
-
-object InformalStandoverDates {
-  implicit val format: Format[InformalStandoverDates] = Json.format[InformalStandoverDates]
-}
+case class LoggingContext(callingClass: String, function: String, enrolmentKey: String)

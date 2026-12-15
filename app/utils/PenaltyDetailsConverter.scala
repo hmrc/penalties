@@ -139,10 +139,8 @@ object PenaltyDetailsConverter {
       accrualsPaused = hipLPP.accrualsPaused,
       supplement = hipLPP.supplement,
       chargeClassificationValue = hipLPP.chargeClassificationValue,
-      parentFormalStandover = hipLPP.parentFormalStandover,
       parentInformalStandover = hipLPP.parentInformalStandover,
-      penaltyInformalStandover = hipLPP.penaltyInformalStandover,
-      informalStandoverDates = hipLPP.informalStandoverDates,
+      lppInformalStandover = hipLPP.lppInformalStandover,
       ttpForParent = hipLPP.ttpForParent,
       ttpStartDateForParent = hipLPP.ttpStartDateForParent,
       ttpEndDateForParent = hipLPP.ttpEndDateForParent,
@@ -279,6 +277,7 @@ object PenaltyDetailsConverter {
       inactivePenaltyPoints = actualInactivePenaltyPoints,
       regimeThreshold = hipSummary.regimeThreshold,
       penaltyChargeAmount = hipSummary.penaltyChargeAmount,
+      lppInformalStandover = hipSummary.lppInformalStandover,
       PoCAchievementDate = hipSummary.pocAchievementDate
     )
   }

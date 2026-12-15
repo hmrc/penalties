@@ -54,10 +54,8 @@ case class LPPDetails(
     supplement: Boolean,
     accrualsPaused: Option[Boolean], // accrualsPaused -> ttpEndDateForPenalty are ITSA only, not VATC
     chargeClassificationValue: Option[String],
-    parentFormalStandover: Option[BigDecimal],
-    parentInformalStandover: Option[BigDecimal],
-    penaltyInformalStandover: Option[BigDecimal],
-    informalStandoverDates: Option[Seq[InformalStandoverDates]],
+    parentInformalStandover: Option[Boolean],
+    lppInformalStandover: Option[Boolean],
     ttpForParent: Option[Boolean],
     ttpStartDateForParent: Option[LocalDate],
     ttpEndDateForParent: Option[LocalDate],
@@ -101,10 +99,8 @@ object LPPDetails extends JsonUtils {
         supplement                    <- (json \ "supplement").validate[Boolean]
         accrualsPaused                <- (json \ "accrualsPaused").validateOpt[Boolean]
         chargeClassificationValue     <- (json \ "chargeClassificationValue").validateOpt[String]
-        parentFormalStandover         <- (json \ "parentFormalStandover").validateOpt[BigDecimal]
-        parentInformalStandover       <- (json \ "parentInformalStandover").validateOpt[BigDecimal]
-        penaltyInformalStandover      <- (json \ "penaltyInformalStandover").validateOpt[BigDecimal]
-        informalStandoverDates        <- (json \ "informalStandoverDates").validateOpt[Seq[InformalStandoverDates]]
+        parentInformalStandover       <- (json \ "parentInformalStandover").validateOpt[Boolean]
+        lppInformalStandover          <- (json \ "lppInformalStandover").validateOpt[Boolean]
         ttpForParent                  <- (json \ "ttpForParent").validateOpt[Boolean]
         ttpStartDateForParent         <- (json \ "ttpStartDateForParent").validateOpt[LocalDate]
         ttpEndDateForParent           <- (json \ "ttpEndDateForParent").validateOpt[LocalDate]
@@ -143,10 +139,8 @@ object LPPDetails extends JsonUtils {
         supplement = supplement,
         accrualsPaused = accrualsPaused,
         chargeClassificationValue = chargeClassificationValue,
-        parentFormalStandover = parentFormalStandover,
         parentInformalStandover = parentInformalStandover,
-        penaltyInformalStandover = penaltyInformalStandover,
-        informalStandoverDates = informalStandoverDates,
+        lppInformalStandover = lppInformalStandover,
         ttpForParent = ttpForParent,
         ttpStartDateForParent = ttpStartDateForParent,
         ttpEndDateForParent = ttpEndDateForParent,
@@ -188,10 +182,8 @@ object LPPDetails extends JsonUtils {
         "supplement"                    -> o.supplement,
         "accrualsPaused"                -> o.accrualsPaused,
         "chargeClassificationValue"     -> o.chargeClassificationValue,
-        "parentFormalStandover"         -> o.parentFormalStandover,
         "parentInformalStandover"       -> o.parentInformalStandover,
-        "penaltyInformalStandover"      -> o.penaltyInformalStandover,
-        "informalStandoverDates"        -> o.informalStandoverDates,
+        "lppInformalStandover"          -> o.lppInformalStandover,
         "ttpForParent"                  -> o.ttpForParent,
         "ttpStartDateForParent"         -> o.ttpStartDateForParent,
         "ttpEndDateForParent"           -> o.ttpEndDateForParent,

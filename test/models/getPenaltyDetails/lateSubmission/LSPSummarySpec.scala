@@ -30,6 +30,7 @@ class LSPSummarySpec extends SpecBase {
       |   "inactivePenaltyPoints": 12,
       |   "PoCAchievementDate": "2022-01-01",
       |   "regimeThreshold": 10,
+      |   "lppInformalStandover": true,
       |   "penaltyChargeAmount": 684.25
       |}
       |""".stripMargin)
@@ -39,6 +40,7 @@ class LSPSummarySpec extends SpecBase {
     inactivePenaltyPoints = 12,
     regimeThreshold = 10,
     penaltyChargeAmount = 684.25,
+    lppInformalStandover = Some(true),
     PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
   )
 

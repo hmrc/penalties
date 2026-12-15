@@ -136,10 +136,8 @@ class PenaltiesFrontendService @Inject() (getFinancialDetailsService: FinancialD
       supplement = false, // Manual LPPs can only ever be 'supplement = false'
       accrualsPaused = None,
       chargeClassificationValue = None,
-      parentFormalStandover = None,
       parentInformalStandover = None,
-      penaltyInformalStandover = None,
-      informalStandoverDates = None,
+      lppInformalStandover = None,
       ttpForParent = None,
       ttpStartDateForParent = None,
       ttpEndDateForParent = None,

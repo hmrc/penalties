@@ -21,7 +21,7 @@ import models.getPenaltyDetails.appealInfo.{AppealInformationType, AppealLevelEn
 import models.getPenaltyDetails.latePayment.PrincipalChargeMainTr.VATReturnCharge
 import models.getPenaltyDetails.latePayment.{LPPDetails => NonHipLppDetails}
 import models.hipPenaltyDetails.appealInfo.AppealStatusEnum
-import models.hipPenaltyDetails.latePayment.{InformalStandoverDates, TimeToPay, LPPDetails => HipLppDetails}
+import models.hipPenaltyDetails.latePayment.{TimeToPay, LPPDetails => HipLppDetails}
 import models.{getPenaltyDetails, hipPenaltyDetails}
 import play.api.libs.json.{JsResult, JsValue, Json}
 
@@ -76,15 +76,8 @@ class LPPDetailsSpec extends SpecBase {
       |   "supplement": true,
       |   "accrualsPaused": true,
       |   "chargeClassificationValue": "0",
-      |   "parentFormalStandover": 144.21,
-      |   "parentInformalStandover": 144.21,
-      |   "penaltyInformalStandover": 144.21,
-      |   "informalStandoverDates": [
-      |     {
-      |       "informalStandoverStartDate": "2022-10-30",
-      |       "informalStandoverEndDate": "2022-10-30"
-      |     }
-      |   ],
+      |   "parentInformalStandover": true,
+      |   "lppInformalStandover": true,
       |   "ttpForParent": true,
       |   "ttpStartDateForParent": "2022-10-30",
       |   "ttpEndDateForParent": "2022-10-30",
@@ -153,13 +146,8 @@ class LPPDetailsSpec extends SpecBase {
     supplement = true,
     accrualsPaused = Some(true),
     chargeClassificationValue = Some("0"),
-    parentFormalStandover = Some(144.21),
-    parentInformalStandover = Some(144.21),
-    penaltyInformalStandover = Some(144.21),
-    informalStandoverDates = Some(Seq(InformalStandoverDates(
-      informalStandoverStartDate = Some(LocalDate.of(2022, 10, 30)),
-      informalStandoverEndDate = Some(LocalDate.of(2022, 10, 30))
-    ))),
+    parentInformalStandover = Some(true),
+    lppInformalStandover = Some(true),
     ttpForParent = Some(true),
     ttpStartDateForParent = Some(LocalDate.of(2022, 10, 30)),
     ttpEndDateForParent = Some(LocalDate.of(2022, 10, 30)),
@@ -197,10 +185,8 @@ class LPPDetailsSpec extends SpecBase {
     principalChargeBillingFrom = LocalDate.of(2022, 10, 30),
     principalChargeBillingTo = LocalDate.of(2022, 10, 30),
     principalChargeDueDate = LocalDate.of(2022, 10, 30),
-    parentFormalStandover = None,
     parentInformalStandover = None,
-    penaltyInformalStandover = None,
-    informalStandoverDates = None,
+    lppInformalStandover = None,
     principalChargeLatestClearing = None,
     ttpForParent = None,
     ttpStartDateForParent = None,
@@ -250,15 +236,8 @@ class LPPDetailsSpec extends SpecBase {
       |   "supplement": true,
       |   "accrualsPaused": true,
       |   "chargeClassificationValue": "0",
-      |   "parentFormalStandover": 144.21,
-      |   "parentInformalStandover": 144.21,
-      |   "penaltyInformalStandover": 144.21,
-      |   "informalStandoverDates": [
-      |     {
-      |       "informalStandoverStartDate": "2022-10-30",
-      |       "informalStandoverEndDate": "2022-10-30"
-      |     }
-      |   ],
+      |   "parentInformalStandover": true,
+      |   "lppInformalStandover": true,
       |   "ttpForParent": true,
       |   "ttpStartDateForParent": "2022-10-30",
       |   "ttpEndDateForParent": "2022-10-30",
@@ -312,13 +291,8 @@ class LPPDetailsSpec extends SpecBase {
     principalChargeBillingFrom = LocalDate.of(2022, 10, 30),
     principalChargeBillingTo = LocalDate.of(2022, 10, 30),
     principalChargeDueDate = LocalDate.of(2022, 10, 30),
-    parentFormalStandover = Some(144.21),
-    parentInformalStandover = Some(144.21),
-    penaltyInformalStandover = Some(144.21),
-    informalStandoverDates = Some(Seq(InformalStandoverDates(
-      informalStandoverStartDate = Some(LocalDate.of(2022, 10, 30)),
-      informalStandoverEndDate = Some(LocalDate.of(2022, 10, 30))
-    ))),
+    parentInformalStandover = Some(true),
+    lppInformalStandover = Some(true),
     LPP1LRDays = Some("15"),
     LPP1HRDays = Some("31"),
     LPP2Days = Some("31"),
@@ -372,10 +346,8 @@ class LPPDetailsSpec extends SpecBase {
     principalChargeBillingFrom = LocalDate.of(2022, 10, 30),
     principalChargeBillingTo = LocalDate.of(2022, 10, 30),
     principalChargeDueDate = LocalDate.of(2022, 10, 30),
-    parentFormalStandover = None,
     parentInformalStandover = None,
-    penaltyInformalStandover = None,
-    informalStandoverDates = None,
+    lppInformalStandover = None,
     LPP1LRDays = None,
     LPP1HRDays = None,
     LPP2Days = None,
