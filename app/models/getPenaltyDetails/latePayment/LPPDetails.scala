@@ -187,7 +187,7 @@ object LPPDetails extends JsonUtils {
         "ttpEndDateForParent"            -> o.ttpEndDateForParent,
         "ttpForPenalty"                  -> o.ttpForPenalty,
         "ttpStartDateForPenalty"         -> o.ttpStartDateForPenalty,
-        "ttpEndDateForPenalty"           -> o.ttpEndDateForPenalty,
+        "ttpEndDateForPenalty"           -> o.ttpEndDateForPenalty
       ).deepMerge(Json.toJsObject(o.metadata)(LPPDetailsMetadata.format))
   }
 }
