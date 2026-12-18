@@ -25,6 +25,7 @@ case class LSPSummary(
                        inactivePenaltyPoints: Int,
                        regimeThreshold: Int,
                        penaltyChargeAmount: BigDecimal,
+                       lppInformalStandover: Option[Boolean],
                        PoCAchievementDate: Option[LocalDate]
                      )
 

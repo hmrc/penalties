@@ -52,6 +52,7 @@ class PenaltyDetailsConverterSpec extends SpecBase {
               inactivePenaltyPoints = 1,
               regimeThreshold = 10,
               penaltyChargeAmount = 200.00,
+              lppInformalStandover = Some(true),
               pocAchievementDate = Some(LocalDate.of(2022, 1, 1))
             ),
             details = Seq(
@@ -141,7 +142,17 @@ class PenaltyDetailsConverterSpec extends SpecBase {
                       ttpAgreementDate = Some(LocalDate.of(2022, 12, 31))
                     )
                   )),
-                  supplement = false
+                  supplement = false,
+                  accrualsPaused = None,
+                  chargeClassificationValue = None,
+                  parentInformalStandover = None,
+                  lppInformalStandover = None,
+                  ttpForParent = None,
+                  ttpStartDateForParent = None,
+                  ttpEndDateForParent = None,
+                  ttpForPenalty = None,
+                  ttpStartDateForPenalty = None,
+                  ttpEndDateForPenalty = None
                 )
               )),
             manualLPPIndicator = false
@@ -182,7 +193,7 @@ class PenaltyDetailsConverterSpec extends SpecBase {
           totalisations = None,
           lateSubmissionPenalty = Some(
             LateSubmissionPenalty(
-              summary = LSPSummary(0, 0, 10, 0.00, None),
+              summary = LSPSummary(0, 0, 10, 0.00, None, None),
               details = Seq(
                 LSPDetails(
                   penaltyNumber = "123",
@@ -220,7 +231,7 @@ class PenaltyDetailsConverterSpec extends SpecBase {
         totalisations = None,
         lateSubmissionPenalty = Some(
           LateSubmissionPenalty(
-            summary = LSPSummary(0, 1, 10, 0.00, None),
+            summary = LSPSummary(0, 1, 10, 0.00, None, None),
             details = Seq(
               LSPDetails(
                 penaltyNumber = "123",
@@ -266,7 +277,7 @@ class PenaltyDetailsConverterSpec extends SpecBase {
         totalisations = None,
         lateSubmissionPenalty = Some(
           LateSubmissionPenalty(
-            summary = LSPSummary(5, 3, 10, 0.00, None), // These should be recalculated
+            summary = LSPSummary(5, 3, 10, 0.00, None, None), // These should be recalculated
             details = Seq(
               LSPDetails(
                 penaltyNumber = "123",

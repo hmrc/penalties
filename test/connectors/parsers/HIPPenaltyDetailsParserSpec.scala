@@ -75,7 +75,17 @@ class HIPPenaltyDetailsParserSpec extends AnyWordSpec with Matchers with LogCapt
     principalChargeDueDate = LocalDate.now(),
     principalChargeLatestClearing = None,
     timeToPay = None,
-    supplement = false
+    supplement = false,
+    accrualsPaused = None,
+    chargeClassificationValue = None,
+    parentInformalStandover = None,
+    lppInformalStandover = None,
+    ttpForParent = None,
+    ttpStartDateForParent = None,
+    ttpEndDateForParent = None,
+    ttpForPenalty = None,
+    ttpStartDateForPenalty = None,
+    ttpEndDateForPenalty = None,
   )
 
   val hipLpp2Details: LPPDetails = hipLpp1Details.copy(

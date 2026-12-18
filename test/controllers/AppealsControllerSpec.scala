@@ -129,6 +129,7 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
             inactivePenaltyPoints = 0,
             regimeThreshold = 5,
             penaltyChargeAmount = 200,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq(
@@ -210,6 +211,7 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
             inactivePenaltyPoints = 0,
             regimeThreshold = 5,
             penaltyChargeAmount = 200,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq(
@@ -291,6 +293,7 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
             inactivePenaltyPoints = 0,
             regimeThreshold = 5,
             penaltyChargeAmount = 100,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq(
@@ -341,6 +344,7 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
             inactivePenaltyPoints = 0,
             regimeThreshold = 5,
             penaltyChargeAmount = 100,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq(
@@ -553,7 +557,17 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 penaltyAmountAccruing = BigDecimal(100),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentInformalStandover = None,
+                lppInformalStandover = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               ),
               LPPDetails(
                 penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -583,7 +597,17 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 penaltyAmountAccruing = BigDecimal(0),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentInformalStandover = None,
+                lppInformalStandover = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               )
             )
           )
@@ -627,7 +651,17 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 penaltyAmountAccruing = BigDecimal(100),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentInformalStandover = None,
+                lppInformalStandover = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               ),
               LPPDetails(
                 penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -657,7 +691,17 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
                 penaltyAmountAccruing = BigDecimal(0),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentInformalStandover = None,
+                lppInformalStandover = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               )
             )
           )
@@ -1681,7 +1725,17 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
       penaltyAmountAccruing = BigDecimal(0),
       principalChargeMainTransaction = VATReturnCharge,
       vatOutstandingAmount = Some(BigDecimal(123.45)),
-      supplement = false
+      supplement = false,
+      accrualsPaused = None,
+      chargeClassificationValue = None,
+      parentInformalStandover = None,
+      lppInformalStandover = None,
+      ttpForParent = None,
+      ttpStartDateForParent = None,
+      ttpEndDateForParent = None,
+      ttpForPenalty = None,
+      ttpStartDateForPenalty = None,
+      ttpEndDateForPenalty = None,
     )
 
     val sampleLPP2 = LPPDetails(
@@ -1712,7 +1766,17 @@ class AppealsControllerSpec extends SpecBase with FeatureSwitching with LogCaptu
       penaltyAmountAccruing = BigDecimal(0),
       principalChargeMainTransaction = VATReturnCharge,
       vatOutstandingAmount = Some(BigDecimal(123.45)),
-      supplement = false
+      supplement = false,
+      accrualsPaused = None,
+      chargeClassificationValue = None,
+      parentInformalStandover = None,
+      lppInformalStandover = None,
+      ttpForParent = None,
+      ttpStartDateForParent = None,
+      ttpEndDateForParent = None,
+      ttpForPenalty = None,
+      ttpStartDateForPenalty = None,
+      ttpEndDateForPenalty = None,
     )
 
     val getPenaltyDetailsOnePenalty: GetPenaltyDetails = GetPenaltyDetails(

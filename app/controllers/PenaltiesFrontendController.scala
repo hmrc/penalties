@@ -79,8 +79,7 @@ class PenaltiesFrontendController @Inject()(
         logger.info(s"[RegimePenaltiesFrontendController][getPenaltiesData] - call returned 200 for $agnosticEnrolmenKey")
         penaltiesFrontendService.handleAndCombineGetFinancialDetailsData(
           penaltyDetails,
-          agnosticEnrolmenKey,
-          arn
+          agnosticEnrolmenKey
         ).map {
           case Left(error)   => handlePenaltiesFrontendError(error, agnosticEnrolmenKey)
           case Right(result) => handleFinancialDetailsCombinationResult(result, agnosticEnrolmenKey, arn)

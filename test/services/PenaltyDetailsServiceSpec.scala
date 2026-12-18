@@ -71,7 +71,6 @@ class PenaltyDetailsServiceSpec extends SpecBase with LogCapturing with LPPDetai
   }
 
   "getPenaltyDetails" should {
-
     "call the HIP connector when CallAPI1812HIP feature switch is enabled" in new Setup {
 
       val mockHIPPenaltyDetailsResponseAsModel: models.hipPenaltyDetails.PenaltyDetails = models.hipPenaltyDetails.PenaltyDetails(
@@ -94,6 +93,7 @@ class PenaltyDetailsServiceSpec extends SpecBase with LogCapturing with LPPDetai
               inactivePenaltyPoints = 12,
               regimeThreshold = 10,
               penaltyChargeAmount = 684.25,
+              lppInformalStandover = Some(true),
               pocAchievementDate = Some(LocalDate.of(2022, 1, 1))
             ),
             details = Seq(
@@ -176,7 +176,17 @@ class PenaltyDetailsServiceSpec extends SpecBase with LogCapturing with LPPDetai
                   principalChargeDueDate = LocalDate.of(2022, 10, 30),
                   principalChargeLatestClearing = None,
                   timeToPay = None,
-                  supplement = false
+                  supplement = false,
+                  accrualsPaused = None,
+                  chargeClassificationValue = None,
+                  parentInformalStandover = None,
+                  lppInformalStandover = None,
+                  ttpForParent = None,
+                  ttpStartDateForParent = None,
+                  ttpEndDateForParent = None,
+                  ttpForPenalty = None,
+                  ttpStartDateForPenalty = None,
+                  ttpEndDateForPenalty = None
                 )
               )
             ),

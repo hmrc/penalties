@@ -16,7 +16,7 @@
 
 package models.hipPenaltyDetails.lateSubmission
 
-import play.api.libs.json.{Format, JsValue, Json, Reads, Writes}
+import play.api.libs.json._
 
 import java.time.LocalDate
 
@@ -25,6 +25,7 @@ case class LSPSummary(
                        inactivePenaltyPoints: Int,
                        regimeThreshold: Int,
                        penaltyChargeAmount: BigDecimal,
+                       lppInformalStandover: Option[Boolean],
                        pocAchievementDate: Option[LocalDate]
                      )
 
@@ -35,9 +36,10 @@ object LSPSummary {
     inactivePenaltyPoints <- (json \ "inactivePenaltyPoints").validate[Int]
     regimeThreshold <- (json \ "regimeThreshold").validate[Int]
     penaltyChargeAmount <- (json \ "penaltyChargeAmount").validate[BigDecimal]
+    lppInformalStandover <- (json \ "lppInformalStandover").validateOpt[Boolean]
     pocAchievementDate <- (json \ "pocAchievementDate").validateOpt[LocalDate]
   } yield {
-    LSPSummary(activePenaltyPoints, inactivePenaltyPoints, regimeThreshold, penaltyChargeAmount, pocAchievementDate)
+    LSPSummary(activePenaltyPoints, inactivePenaltyPoints, regimeThreshold, penaltyChargeAmount, lppInformalStandover, pocAchievementDate)
   }
 
   implicit val writes: Writes[LSPSummary] = (o: LSPSummary) => Json.obj(
@@ -45,6 +47,7 @@ object LSPSummary {
     "inactivePenaltyPoints" -> o.inactivePenaltyPoints,
     "regimeThreshold" -> o.regimeThreshold,
     "penaltyChargeAmount" -> o.penaltyChargeAmount,
+    "lppInformalStandover" -> o.lppInformalStandover,
     "pocAchievementDate" -> o.pocAchievementDate
   )
 

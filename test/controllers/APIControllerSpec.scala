@@ -200,6 +200,7 @@ class APIControllerSpec extends SpecBase with FeatureSwitching with LogCapturing
             inactivePenaltyPoints = 0,
             regimeThreshold = 5,
             penaltyChargeAmount = 200,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq() // omitted
@@ -225,6 +226,7 @@ class APIControllerSpec extends SpecBase with FeatureSwitching with LogCapturing
             inactivePenaltyPoints = 0,
             regimeThreshold = 4,
             penaltyChargeAmount = 200,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq() // omitted
@@ -262,7 +264,17 @@ class APIControllerSpec extends SpecBase with FeatureSwitching with LogCapturing
                 penaltyAmountAccruing = BigDecimal(100.00),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentInformalStandover = None,
+                lppInformalStandover = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               ),
               LPPDetails(
                 penaltyCategory = LPPPenaltyCategoryEnum.SecondPenalty,
@@ -292,7 +304,17 @@ class APIControllerSpec extends SpecBase with FeatureSwitching with LogCapturing
                 penaltyAmountAccruing = BigDecimal(100.00),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentInformalStandover = None,
+                lppInformalStandover = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               ),
               LPPDetails(
                 penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -322,7 +344,17 @@ class APIControllerSpec extends SpecBase with FeatureSwitching with LogCapturing
                 penaltyAmountAccruing = BigDecimal(0),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentInformalStandover = None,
+                lppInformalStandover = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               ),
               LPPDetails(
                 penaltyCategory = LPPPenaltyCategoryEnum.FirstPenalty,
@@ -352,7 +384,17 @@ class APIControllerSpec extends SpecBase with FeatureSwitching with LogCapturing
                 penaltyAmountAccruing = BigDecimal(0),
                 principalChargeMainTransaction = VATReturnCharge,
                 vatOutstandingAmount = Some(BigDecimal(123.45)),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentInformalStandover = None,
+                lppInformalStandover = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               )
             )
           )
@@ -1072,6 +1114,7 @@ class APIControllerSpec extends SpecBase with FeatureSwitching with LogCapturing
             inactivePenaltyPoints = 0,
             regimeThreshold = 4,
             penaltyChargeAmount = 200,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq()
@@ -1112,7 +1155,17 @@ class APIControllerSpec extends SpecBase with FeatureSwitching with LogCapturing
                   principalChargeDocNumber = Some("DOC1"),
                   principalChargeSubTransaction = Some("SUB1")
                 ),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentInformalStandover = None,
+                lppInformalStandover = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               )
             )
           ),

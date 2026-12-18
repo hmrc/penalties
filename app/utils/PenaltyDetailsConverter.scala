@@ -136,7 +136,17 @@ object PenaltyDetailsConverter {
         principalChargeDocNumber = hipLPP.principalChargeDocNumber,
         timeToPay = hipLPP.timeToPay.map(_.map(convertTimeToPay))
       ),
-      supplement = hipLPP.supplement
+      accrualsPaused = hipLPP.accrualsPaused,
+      supplement = hipLPP.supplement,
+      chargeClassificationValue = hipLPP.chargeClassificationValue,
+      parentInformalStandover = hipLPP.parentInformalStandover,
+      lppInformalStandover = hipLPP.lppInformalStandover,
+      ttpForParent = hipLPP.ttpForParent,
+      ttpStartDateForParent = hipLPP.ttpStartDateForParent,
+      ttpEndDateForParent = hipLPP.ttpEndDateForParent,
+      ttpForPenalty = hipLPP.ttpForPenalty,
+      ttpStartDateForPenalty = hipLPP.ttpStartDateForPenalty,
+      ttpEndDateForPenalty = hipLPP.ttpEndDateForPenalty
     )
 
   private def convertBreathingSpace(hipBS: Option[Seq[models.hipPenaltyDetails.breathingSpace.BreathingSpace]])
@@ -267,6 +277,7 @@ object PenaltyDetailsConverter {
       inactivePenaltyPoints = actualInactivePenaltyPoints,
       regimeThreshold = hipSummary.regimeThreshold,
       penaltyChargeAmount = hipSummary.penaltyChargeAmount,
+      lppInformalStandover = hipSummary.lppInformalStandover,
       PoCAchievementDate = hipSummary.pocAchievementDate
     )
   }

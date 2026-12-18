@@ -51,7 +51,17 @@ case class LPPDetails(
     principalChargeDueDate: LocalDate,
     principalChargeLatestClearing: Option[LocalDate],
     timeToPay: Option[Seq[TimeToPay]] = None,
-    supplement: Boolean
+    supplement: Boolean,
+    accrualsPaused: Option[Boolean], // accrualsPaused -> ttpEndDateForPenalty are ITSA only, not VATC
+    chargeClassificationValue: Option[String],
+    parentInformalStandover: Option[Boolean],
+    lppInformalStandover: Option[Boolean],
+    ttpForParent: Option[Boolean],
+    ttpStartDateForParent: Option[LocalDate],
+    ttpEndDateForParent: Option[LocalDate],
+    ttpForPenalty: Option[Boolean],
+    ttpStartDateForPenalty: Option[LocalDate],
+    ttpEndDateForPenalty: Option[LocalDate]
 )
 
 object LPPDetails extends JsonUtils {
@@ -87,6 +97,16 @@ object LPPDetails extends JsonUtils {
         principalChargeLatestClearing <- (json \ "principalChargeLatestClearing").validateOpt[LocalDate]
         timeToPay                     <- (json \ "timeToPay").validateOpt[Seq[TimeToPay]]
         supplement                    <- (json \ "supplement").validate[Boolean]
+        accrualsPaused                <- (json \ "accrualsPaused").validateOpt[Boolean]
+        chargeClassificationValue     <- (json \ "chargeClassificationValue").validateOpt[String]
+        parentInformalStandover       <- (json \ "parentInformalStandover").validateOpt[Boolean]
+        lppInformalStandover          <- (json \ "lppInformalStandover").validateOpt[Boolean]
+        ttpForParent                  <- (json \ "ttpForParent").validateOpt[Boolean]
+        ttpStartDateForParent         <- (json \ "ttpStartDateForParent").validateOpt[LocalDate]
+        ttpEndDateForParent           <- (json \ "ttpEndDateForParent").validateOpt[LocalDate]
+        ttpForPenalty                 <- (json \ "ttpForPenalty").validateOpt[Boolean]
+        ttpStartDateForPenalty        <- (json \ "ttpStartDateForPenalty").validateOpt[LocalDate]
+        ttpEndDateForPenalty          <- (json \ "ttpEndDateForPenalty").validateOpt[LocalDate]
       } yield LPPDetails(
         principalChargeReference = principalChargeReference,
         penaltyCategory = penaltyCategory,
@@ -116,7 +136,17 @@ object LPPDetails extends JsonUtils {
         principalChargeDueDate = principalChargeDueDate,
         principalChargeLatestClearing = principalChargeLatestClearing,
         timeToPay = timeToPay,
-        supplement = supplement
+        supplement = supplement,
+        accrualsPaused = accrualsPaused,
+        chargeClassificationValue = chargeClassificationValue,
+        parentInformalStandover = parentInformalStandover,
+        lppInformalStandover = lppInformalStandover,
+        ttpForParent = ttpForParent,
+        ttpStartDateForParent = ttpStartDateForParent,
+        ttpEndDateForParent = ttpEndDateForParent,
+        ttpForPenalty = ttpForPenalty,
+        ttpStartDateForPenalty = ttpStartDateForPenalty,
+        ttpEndDateForPenalty = ttpEndDateForPenalty
       )
 
     override def writes(o: LPPDetails): JsValue =
@@ -149,7 +179,17 @@ object LPPDetails extends JsonUtils {
         "principalChargeDueDate"        -> o.principalChargeDueDate,
         "principalChargeLatestClearing" -> o.principalChargeLatestClearing,
         "timeToPay"                     -> o.timeToPay,
-        "supplement"                    -> o.supplement
+        "supplement"                    -> o.supplement,
+        "accrualsPaused"                -> o.accrualsPaused,
+        "chargeClassificationValue"     -> o.chargeClassificationValue,
+        "parentInformalStandover"       -> o.parentInformalStandover,
+        "lppInformalStandover"          -> o.lppInformalStandover,
+        "ttpForParent"                  -> o.ttpForParent,
+        "ttpStartDateForParent"         -> o.ttpStartDateForParent,
+        "ttpEndDateForParent"           -> o.ttpEndDateForParent,
+        "ttpForPenalty"                 -> o.ttpForPenalty,
+        "ttpStartDateForPenalty"        -> o.ttpStartDateForPenalty,
+        "ttpEndDateForPenalty"          -> o.ttpEndDateForPenalty
       )
   }
 }

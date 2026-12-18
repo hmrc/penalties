@@ -74,7 +74,17 @@ class FilterServiceSpec extends SpecBase with MockitoSugar {
         principalChargeLatestClearing = None,
         vatOutstandingAmount = None,
         metadata = LPPDetailsMetadata(),
-        supplement = false
+        supplement = false,
+        accrualsPaused = None,
+        chargeClassificationValue = None,
+        parentInformalStandover = None,
+        lppInformalStandover = None,
+        ttpForParent = None,
+        ttpStartDateForParent = None,
+        ttpEndDateForParent = None,
+        ttpForPenalty = None,
+        ttpStartDateForPenalty = None,
+        ttpEndDateForPenalty = None,
       )
 
       val lppToKeep = lppToFilter.copy(
@@ -128,7 +138,17 @@ class FilterServiceSpec extends SpecBase with MockitoSugar {
         principalChargeLatestClearing = None,
         vatOutstandingAmount = None,
         metadata = LPPDetailsMetadata(),
-        supplement = false
+        supplement = false,
+        accrualsPaused = None,
+        chargeClassificationValue = None,
+        parentInformalStandover = None,
+        lppInformalStandover = None,
+        ttpForParent = None,
+        ttpStartDateForParent = None,
+        ttpEndDateForParent = None,
+        ttpForPenalty = None,
+        ttpStartDateForPenalty = None,
+        ttpEndDateForPenalty = None,
       )
 
       val penaltyDetails = GetPenaltyDetails(
@@ -186,7 +206,17 @@ class FilterServiceSpec extends SpecBase with MockitoSugar {
         principalChargeLatestClearing = None,
         vatOutstandingAmount = None,
         metadata = LPPDetailsMetadata(),
-        supplement = false
+        supplement = false,
+        accrualsPaused = None,
+        chargeClassificationValue = None,
+        parentInformalStandover = None,
+        lppInformalStandover = None,
+        ttpForParent = None,
+        ttpStartDateForParent = None,
+        ttpEndDateForParent = None,
+        ttpForPenalty = None,
+        ttpStartDateForPenalty = None,
+        ttpEndDateForPenalty = None,
       )
 
       val lppToKeep = lppToFilter.copy(appealInformation = None)

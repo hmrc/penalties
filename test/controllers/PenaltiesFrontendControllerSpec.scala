@@ -121,7 +121,7 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(GetPenaltyDetailsSuccessResponse(getPenaltyDetails))))
       when(
-        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any(), ArgumentMatchers.any())(
+        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any())(
           ArgumentMatchers.any(),
           ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(FinancialDetailsUnexpectedStatus(Status.INTERNAL_SERVER_ERROR, clearedItemsCallSucceeded = false))))
@@ -141,7 +141,7 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(GetPenaltyDetailsSuccessResponse(getPenaltyDetails))))
       when(
-        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any(), ArgumentMatchers.any())(
+        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any())(
           ArgumentMatchers.any(),
           ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(MissingManualLPPField("documentTotalAmount"))))
@@ -231,7 +231,7 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(GetPenaltyDetailsSuccessResponse(getPenaltyDetails))))
       when(
-        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any(), ArgumentMatchers.any())(
+        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any())(
           ArgumentMatchers.any(),
           ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(CombinedPenaltyDetails(penaltyDetailsAfterCombining))))
@@ -261,6 +261,7 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
             inactivePenaltyPoints = 0,
             regimeThreshold = 4,
             penaltyChargeAmount = 200,
+            lppInformalStandover = Some(true),
             PoCAchievementDate = Some(LocalDate.of(2022, 1, 1))
           ),
           details = Seq()
@@ -300,7 +301,17 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
                   principalChargeDocNumber = Some("DOC1"),
                   principalChargeSubTransaction = Some("SUB1")
                 ),
-                supplement = false
+                supplement = false,
+                accrualsPaused = None,
+                chargeClassificationValue = None,
+                parentInformalStandover = None,
+                lppInformalStandover = None,
+                ttpForParent = None,
+                ttpStartDateForParent = None,
+                ttpEndDateForParent = None,
+                ttpForPenalty = None,
+                ttpStartDateForPenalty = None,
+                ttpEndDateForPenalty = None,
               )
             )
           ),
@@ -310,12 +321,11 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
     )
 
     s"use unified service and handle HIP backend when CallAPI1812HIP feature switch is enabled" in new Setup {
-      
 
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(GetPenaltyDetailsSuccessResponse(mockConvertedPenaltyDetails))))
       when(
-        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any(), ArgumentMatchers.any())(
+        mockPenaltiesFrontendService.handleAndCombineGetFinancialDetailsData(ArgumentMatchers.any(), ArgumentMatchers.any())(
           ArgumentMatchers.any(),
           ArgumentMatchers.any()))
         .thenReturn(Future.successful(Right(CombinedPenaltyDetails(mockConvertedPenaltyDetails))))
@@ -326,26 +336,19 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
       verify(mockGetPenaltyDetailsService, times(1)).getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any())
       verify(mockPenaltiesFrontendService, times(1)).handleAndCombineGetFinancialDetailsData(
         ArgumentMatchers.any(),
-        ArgumentMatchers.any(),
         ArgumentMatchers.any())(ArgumentMatchers.any(), ArgumentMatchers.any())
-
-      
     }
 
     s"return ISE (${Status.INTERNAL_SERVER_ERROR}) when unified service call fails" in new Setup {
-      
 
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(GetPenaltyDetailsFailureResponse(Status.INTERNAL_SERVER_ERROR))))
 
       val result = controller.getPenaltiesData(regime, idType, id, Some("123456789"))(fakeRequest)
       status(result) shouldBe Status.INTERNAL_SERVER_ERROR
-
-      
     }
 
     s"return NOT_FOUND (${Status.NOT_FOUND}) when unified service returns 404" in new Setup {
-      
 
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(GetPenaltyDetailsFailureResponse(Status.NOT_FOUND))))
@@ -353,12 +356,9 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
       val result = controller.getPenaltiesData(regime, idType, id, Some("123456789"))(fakeRequest)
       status(result) shouldBe Status.NOT_FOUND
       contentAsString(result) shouldBe s"A downstream call returned 404 for $vrn123456789"
-
-      
     }
 
     s"return ISE (${Status.INTERNAL_SERVER_ERROR}) when unified service returns malformed data" in new Setup {
-      
 
       when(mockGetPenaltyDetailsService.getPenaltyDetails(ArgumentMatchers.any())(ArgumentMatchers.any()))
         .thenReturn(Future.successful(Left(GetPenaltyDetailsMalformed)))
@@ -368,8 +368,6 @@ class PenaltiesFrontendControllerSpec extends SpecBase with LogCapturing with LP
         result.header.status shouldBe Status.INTERNAL_SERVER_ERROR
         logs.exists(_.getMessage.contains(PagerDutyKeys.MALFORMED_RESPONSE_FROM_1812_API.toString)) shouldBe true
       }
-
-      
     }
   }
 }

@@ -77,6 +77,7 @@ class HipPenaltyDetailsConnectorISpec
             "inactivePenaltyPoints": 2,
             "pocAchievementDate": "2021-04-23",
             "regimeThreshold": 2,
+            "lppInformalStandover": true,
             "penaltyChargeAmount": 200.00
           },
           "lspDetails": [
@@ -125,6 +126,7 @@ class HipPenaltyDetailsConnectorISpec
                 inactivePenaltyPoints = 2,
                 regimeThreshold = 2,
                 penaltyChargeAmount = 200.00,
+                lppInformalStandover = Some(true),
                 pocAchievementDate = Some(LocalDate.of(2021, 4, 23))
               ),
               details = Seq(
